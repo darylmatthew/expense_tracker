@@ -1,8 +1,8 @@
 const scope = self.registration.scope;
 const PREFIX = 'pocket-ledger-'+scope+'-';
-const CACHE = PREFIX+'86d2788f82a9e4e9';
+const CACHE = PREFIX+'bea4fb7d859dacdc';
 const shell = new URL('index.html', scope).href;
-const urlList = ["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png","./icon-maskable.png","./assets/index-C4M2E3-c.css","./assets/index-FCsNxrDK.js"].map(p=>new URL(p,scope).href);
+const urlList = ["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png","./icon-maskable.png","./assets/index-BfKbAE1X.css","./assets/index-DzytVCrx.js"].map(p=>new URL(p,scope).href);
 self.addEventListener('install', e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(urlList)).then(()=>self.skipWaiting())));
 self.addEventListener('activate', e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(PREFIX)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch', e=>{

@@ -1,9 +1,9 @@
 const scope = self.registration.scope;
 const PREFIX = 'pocket-ledger-'+scope+'-';
-const CACHE = PREFIX+'bea4fb7d859dacdc';
+const CACHE = PREFIX+'fa244c6b4135849d';
 const shell = new URL('index.html', scope).href;
-const urlList = ["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png","./icon-maskable.png","./assets/index-BfKbAE1X.css","./assets/index-DzytVCrx.js"].map(p=>new URL(p,scope).href);
-self.addEventListener('install', e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(urlList)).then(()=>self.skipWaiting())));
+const urlList = ["./","./index.html","./manifest.webmanifest","./icon-192.png","./icon-512.png","./icon-maskable.png","./assets/index-C2SoNrcc.css","./assets/index-DJMW_pOl.js"].map(p=>new URL(p,scope).href);
+self.addEventListener('install', e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(urlList.map(url=>new Request(url,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate', e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(PREFIX)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch', e=>{
   const r=e.request;
